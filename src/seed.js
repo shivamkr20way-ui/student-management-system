@@ -16,7 +16,7 @@ const DEMO_STUDENTS = [
 ];
 
 async function run() {
-  await connectDatabase(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/student_records');
+  await connectDatabase();
 
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@example.com').toLowerCase();
   let admin = await User.findOne({ email: adminEmail });
@@ -31,6 +31,21 @@ async function run() {
     console.log(`Admin account created: ${adminEmail}`);
   } else {
     console.log(`Admin account already exists: ${adminEmail}`);
+  }
+
+  const studentEmail = (process.env.STUDENT_EMAIL || 'student@example.com').toLowerCase();
+  let studentUser = await User.findOne({ email: studentEmail });
+  if (!studentUser) {
+    studentUser = new User({
+      name: process.env.STUDENT_NAME || 'Demo Student',
+      email: studentEmail,
+      role: 'student'
+    });
+    await studentUser.setPassword(process.env.STUDENT_PASSWORD || 'StudentPass123');
+    await studentUser.save();
+    console.log(`Student account created: ${studentEmail}`);
+  } else {
+    console.log(`Student account already exists: ${studentEmail}`);
   }
 
   const count = await Student.countDocuments();
