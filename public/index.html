@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack | Student Records</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="login-view" class="login-card hidden">
+    <h1>EduTrack</h1>
+    <p class="tagline">Sign in to manage student records.</p>
+    <form id="login-form">
+      <label>Email
+        <input type="email" id="login-email" required autocomplete="username" />
+      </label>
+      <label>Password
+        <input type="password" id="login-password" required autocomplete="current-password" />
+      </label>
+      <button type="submit">Log in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+    <details>
+      <summary>New here? Create a student account</summary>
+      <form id="register-form">
+        <label>Name <input type="text" id="reg-name" required /></label>
+        <label>Email <input type="email" id="reg-email" required /></label>
+        <label>Password <input type="password" id="reg-password" minlength="8" required /></label>
+        <button type="submit">Register</button>
+        <p id="register-msg" class="error"></p>
+      </form>
+    </details>
+  </main>
+
+  <main id="dashboard-view" class="hidden">
+    <header class="topbar">
+      <div>
+        <h1>EduTrack</h1>
+        <p class="tagline">Student records dashboard</p>
+      </div>
+      <div class="account">
+        <span id="whoami"></span>
+        <button id="logout-btn" class="ghost">Log out</button>
+      </div>
+    </header>
+
+    <section class="filters">
+      <input type="text" id="f-city" placeholder="City" />
+      <input type="text" id="f-dept" placeholder="Department" />
+      <input type="number" id="f-marks" placeholder="Marks above" />
+      <input type="number" id="f-minage" placeholder="Min age" />
+      <input type="number" id="f-maxage" placeholder="Max age" />
+      <select id="f-sort">
+        <option value="">Newest first</option>
+        <option value="asc">Marks: low to high</option>
+        <option value="desc">Marks: high to low</option>
+      </select>
+      <button id="apply-filters">Apply</button>
+      <button id="clear-filters" class="ghost">Reset</button>
+      <button id="add-btn" class="primary hidden">+ Add student</button>
+    </section>
+
+    <p id="dashboard-error" class="error"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Age</th><th>Marks</th><th>City</th><th>Department</th><th id="actions-head" class="hidden">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="students-body"></tbody>
+    </table>
+
+    <div class="pager">
+      <button id="prev-page" class="ghost">Previous</button>
+      <span id="page-info"></span>
+      <button id="next-page" class="ghost">Next</button>
+    </div>
+  </main>
+
+  <div id="modal" class="modal-backdrop hidden">
+    <form id="student-form" class="modal-card">
+      <h2 id="modal-title">Add student</h2>
+      <input type="hidden" id="s-id" />
+      <label>Name <input type="text" id="s-name" required /></label>
+      <label>Email <input type="email" id="s-email" required /></label>
+      <label>Age <input type="number" id="s-age" min="1" max="120" required /></label>
+      <label>Marks <input type="number" id="s-marks" min="0" max="100" required /></label>
+      <label>City <input type="text" id="s-city" required /></label>
+      <label>Department <input type="text" id="s-department" required /></label>
+      <p id="modal-error" class="error"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="ghost">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
